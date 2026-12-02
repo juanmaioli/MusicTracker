@@ -144,7 +144,13 @@ erDiagram
 
 ## 🚀 Historial de Versiones
 
-### v1.31.2 (Actual)
+### v1.31.4 (Actual)
+*   **📝 Actualización de Documentación y Publicación Docker:** Se actualizó el historial de versiones en `README.md` y se publicó la imagen Docker actualizada en GHCR (`ghcr.io/juanmaioli/musictracker`).
+
+### v1.31.3
+*   **📦 Actualización de Dependencias (Dependabot):** Se actualizaron `axios` (`1.21.1`), `body-parser` (`2.4.0`), `undici` (`7.30.3`), `follow-redirects` (`1.16.3`), `proxy-addr` (`2.0.8`) y `qs` (`6.17.1`), resolviendo 6 Pull Requests de Dependabot con 0 vulnerabilidades.
+
+### v1.31.2
 *   **🐛 Corrección en Artistas sin Fotos y Modal Top 10:** Se corrigió el indicador "Sin Fotos" en las estadísticas para identificar correctamente a los artistas sin imágenes en su galería o con imágenes externas fallidas. Además, se transformó el "Artista más coleccionado" en un enlace interactivo que despliega un modal con el Top 10 de artistas más coleccionados (con mayor cantidad de álbumes) y accesos directos.
 
 ### v1.31.1
