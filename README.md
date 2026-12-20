@@ -1,6 +1,6 @@
 # 🎵 MusicTracker — Tu Colección Musical Personal
 
-**MusicTracker** es una aplicación de escritorio/servidor web construida con Node.js, Express y SQLite que te permite realizar un seguimiento personalizado de tus artistas, álbumes y canciones favoritas. Consigue toda la información de forma gratuita mediante técnicas avanzadas de scraping web desde **Last.fm en español**, incluyendo biografías completas, discografías y portadas de discos.
+**MusicTracker** es una aplicación de escritorio/servidor web construida con Bun, Express y SQLite que te permite realizar un seguimiento personalizado de tus artistas, álbumes y canciones favoritas. Consigue toda la información de forma gratuita mediante técnicas avanzadas de scraping web desde **Last.fm en español**, incluyendo biografías completas, discografías y portadas de discos.
 
 ---
 
@@ -12,7 +12,7 @@
 *   **🔍 Búsqueda Dinámica con Skeleton Loaders:** Interfaz de búsqueda interactiva basada en AJAX que renderiza placeholders de carga animados (Skeleton Loaders) sin recargas completas de página.
 *   **⚡ Cacheo de Portadas Fallidas (Cover Art Archive):** Marcado automático de imágenes inexistentes con el valor centinela `'NO_COVER'` para evitar peticiones HTTP 404 redundantes y acelerar las sincronizaciones de álbumes consecutivas.
 *   **📊 Sistema de Logs Persistentes:** Registros secuenciales explícitos impresos en consola y guardados localmente en [logs/importaciones.log](file:///home/juan/Documentos/Dev/Apps/MusicTracker/logs/importaciones.log) con formato de hora regional (es_AR) para auditar importaciones de artistas y álbumes.
-*   **🗄️ SQLite local:** Utiliza la base de datos `better-sqlite3` para un rendimiento asombroso y transacciones ACID que garantizan la consistencia de datos durante la importación.
+*   **🗄️ SQLite local:** Utiliza el driver nativo `bun:sqlite` para un rendimiento asombroso y transacciones ACID que garantizan la consistencia de datos durante la importación.
 *   **⭐ Calificación Interactiva y Favoritos:** Permite puntuar álbumes (0 a 5 estrellas) de forma interactiva con efecto hover estilo ShowTracker, y marcar pistas como favoritas mediante solicitudes asíncronas (AJAX).
 *   **🔴 UI Premium en Modo Oscuro:** Interfaz moderna con Bootstrap 5.3, glassmorphism, sombras sutiles y acentos en rojo marca.
 
@@ -20,8 +20,8 @@
 
 ## 🛠️ Stack Tecnológico
 
-*   **Backend:** Node.js, Express.js
-*   **Base de Datos:** SQLite (`better-sqlite3`)
+*   **Backend:** Bun, Express.js
+*   **Base de Datos:** SQLite (`bun:sqlite`)
 *   **Scraping:** Axios, Cheerio
 *   **Frontend:** HTML5, EJS, Bootstrap 5.3 (Modo Oscuro), Bootstrap Icons
 
@@ -56,7 +56,7 @@
 
 2.  **Instalar dependencias:**
     ```bash
-    npm install
+    bun install
     ```
 
 3.  **Configurar variables de entorno:**
@@ -65,10 +65,15 @@
     PORT=3000
     ```
 
-4.  **Iniciar en modo de desarrollo:**
-    ```bash
-    npm run dev
-    ```
+4.  **Iniciar la aplicación:**
+    *   En modo desarrollo (con recarga automática):
+        ```bash
+        bun dev
+        ```
+    *   En modo producción:
+        ```bash
+        bun start
+        ```
 
 5.  **Acceder a la aplicación:**
     Abrir en el navegador: `http://localhost:3000`
@@ -144,7 +149,10 @@ erDiagram
 
 ## 🚀 Historial de Versiones
 
-### v1.31.4 (Actual)
+### v1.32.0 (Actual)
+*   **🥟 Migración a Bun y `bun:sqlite`:** Se migró el entorno de ejecución de Node.js a **Bun**, reemplazando la dependencia nativa `better-sqlite3` por el driver integrado `bun:sqlite`, actualizando scripts y lockfile (`bun.lock`), y optimizando el `Dockerfile` con `oven/bun:1-alpine`.
+
+### v1.31.4
 *   **📝 Actualización de Documentación y Publicación Docker:** Se actualizó el historial de versiones en `README.md` y se publicó la imagen Docker actualizada en GHCR (`ghcr.io/juanmaioli/musictracker`).
 
 ### v1.31.3

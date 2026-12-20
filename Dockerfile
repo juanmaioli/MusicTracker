@@ -1,13 +1,13 @@
-FROM node:22-alpine
+FROM oven/bun:1-alpine
 
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
+COPY package.json bun.lock ./
 
-RUN npm install --omit=dev
+RUN bun install --frozen-lockfile --production
 
 COPY . .
 
 EXPOSE 3000
 
-CMD ["node", "app.js"]
+CMD ["bun", "app.js"]
